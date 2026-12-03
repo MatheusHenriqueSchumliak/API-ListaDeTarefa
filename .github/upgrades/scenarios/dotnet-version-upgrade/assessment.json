@@ -1,0 +1,781 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-03T02:01:25.4482257Z",
+  "analysisEndTime": "2026-12-03T02:01:26.5264851Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 5,
+      "issues": 5,
+      "incidents": 21,
+      "effort": 21
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 7,
+        "Optional": 2,
+        "Potential": 12,
+        "Information": 0
+      },
+      "category": {
+        "Project": 5,
+        "NuGet": 10,
+        "Api": 6
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+      "startingProject": true,
+      "issues": 3,
+      "storyPoints": 3,
+      "properties": {
+        "appName": "ListaDeTarefa.Application",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net8.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 36,
+        "numberOfCodeFiles": 36,
+        "linesTotal": 663,
+        "linesOfCode": 663,
+        "totalApiScanned": 606,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "8baa0591-474c-4c49-ba64-a6845cee2e2f",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.DependencyInjection.Abstractions, 8.0.2\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15",
+              "protected": "Microsoft.Extensions.DependencyInjection.Abstractions, 8.0.2\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+            "snippet": "Microsoft.Extensions.DependencyInjection.Abstractions, 8.0.2\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.DependencyInjection.Abstractions, 8.0.2\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.DependencyInjection.Abstractions, and replace with new package Microsoft.Extensions.DependencyInjection.Abstractions 10.0.15",
+            "label": "Microsoft.Extensions.DependencyInjection.Abstractions 8.0.2",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "PackageVersion": "8.0.2",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "fd895555-813e-4afa-9790-fba4479bdf96",
+          "ruleId": "NuGet.0005",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "FluentValidation.AspNetCore, 11.3.1\n\nRecomenda\u00E7\u00E3o:\n\nDeve ser substitu\u00EDdo.\nRemove FluentValidation.AspNetCore, and replace with new package FluentValidation.AspNetCore, 11.3.1",
+              "protected": "FluentValidation.AspNetCore, 11.3.1\n\nRecomenda\u00E7\u00E3o:\n\nDeve ser substitu\u00EDdo.\nRemove FluentValidation.AspNetCore, and replace with new package FluentValidation.AspNetCore, 11.3.1"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+            "snippet": "FluentValidation.AspNetCore, 11.3.1\n\nRecomenda\u00E7\u00E3o:\n\nDeve ser substitu\u00EDdo.\nRemove FluentValidation.AspNetCore, and replace with new package FluentValidation.AspNetCore, 11.3.1",
+            "protectedSnippet": "FluentValidation.AspNetCore, 11.3.1\n\nRecomenda\u00E7\u00E3o:\n\nDeve ser substitu\u00EDdo.\nRemove FluentValidation.AspNetCore, and replace with new package FluentValidation.AspNetCore, 11.3.1",
+            "label": "FluentValidation.AspNetCore 11.3.1",
+            "properties": {
+              "PackageId": "FluentValidation.AspNetCore",
+              "PackageVersion": "11.3.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "3d3c3b0e-49e6-444e-921d-499e21dec8c7",
+          "ruleId": "Project.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+              "protected": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Application\\ListaDeTarefa.Application.csproj",
+            "snippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "protectedSnippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net8.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "ListaDeTarefa.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 2,
+      "properties": {
+        "appName": "ListaDeTarefa",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net8.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 9,
+        "numberOfCodeFiles": 6,
+        "linesTotal": 334,
+        "linesOfCode": 278,
+        "totalApiScanned": 287,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "f8e40ae2-b23f-4838-999e-369e8fe8cb0d",
+          "ruleId": "NuGet.0002",
+          "projectPath": "ListaDeTarefa.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15"
+            },
+            "kind": "File",
+            "path": "ListaDeTarefa.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Design 8.0.10",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "8.0.10",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "208c2e19-ca84-4b69-afe5-e12a5390afa9",
+          "ruleId": "Project.0002",
+          "projectPath": "ListaDeTarefa.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+              "protected": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0"
+            },
+            "kind": "File",
+            "path": "ListaDeTarefa.csproj",
+            "snippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "protectedSnippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net8.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Domain\\ListaDeTarefa.Domain.csproj",
+      "startingProject": true,
+      "issues": 1,
+      "storyPoints": 1,
+      "properties": {
+        "appName": "ListaDeTarefa.Domain",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net8.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 10,
+        "numberOfCodeFiles": 10,
+        "linesTotal": 248,
+        "linesOfCode": 248,
+        "totalApiScanned": 405,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "bd9af53e-4fd0-44c0-a9df-023673027b9f",
+          "ruleId": "Project.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Domain\\ListaDeTarefa.Domain.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+              "protected": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Domain\\ListaDeTarefa.Domain.csproj",
+            "snippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "protectedSnippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net8.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+      "startingProject": true,
+      "issues": 3,
+      "storyPoints": 7,
+      "properties": {
+        "appName": "ListaDeTarefa.Infrastructure",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net8.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 31,
+        "numberOfCodeFiles": 31,
+        "linesTotal": 1797,
+        "linesOfCode": 1797,
+        "totalApiScanned": 2498,
+        "minLinesOfCodeToChange": 2,
+        "maxLinesOfCodeToChange": 2
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "7a240c19-3eed-4d29-9610-a69fe2fa0c3b",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore 8.0.10",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore",
+              "PackageVersion": "8.0.10",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "bb1a0271-5f49-4c9f-aa51-00e101bd0fdc",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Design 8.0.10",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "8.0.10",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "9a036487-8173-4b1c-995a-6c5d36d796dd",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 8.0.10\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Tools 8.0.10",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "8.0.10",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "24f5f0c5-e4c6-4d9c-b4ca-64c2dafd4ca1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, and replace with new package Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, and replace with new package Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+            "snippet": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, and replace with new package Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore, and replace with new package Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore 8.0.0",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore",
+              "PackageVersion": "8.0.0",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "a7c6ea9c-04f4-4519-9a24-73159bec76e1",
+          "ruleId": "Project.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+              "protected": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+            "snippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "protectedSnippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net8.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "ccba7d15-366e-4b75-90eb-7f142d28c759",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "services.Configure\u003CEmailOptions\u003E(configuration.GetSection(EmailOptions.Secao));",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\DependencyInjection\\ServiceCollectionExtensions.cs",
+            "snippet": "services.Configure\u003CEmailOptions\u003E(configuration.GetSection(EmailOptions.Secao));",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "3793"
+            },
+            "links": [
+              {
+                "title": "Documenta\u00E7\u00E3o da API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 37,
+            "column": 3
+          }
+        },
+        {
+          "incidentId": "5e2e0658-f0cf-4e33-9ea3-8db455dcef8a",
+          "ruleId": "Api.0001",
+          "description": "Breaking change: DynamicallyAccessedMembers annotation removed from trim-unsafe configuration APIs ",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\ListaDeTarefa.Infrastructure.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "services.Configure\u003CJobsOptions\u003E(configuration.GetSection(JobsOptions.Secao));",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Infrastructure\\DependencyInjection\\ServiceCollectionExtensions.cs",
+            "snippet": "services.Configure\u003CJobsOptions\u003E(configuration.GetSection(JobsOptions.Secao));",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.OptionsConfigurationServiceCollectionExtensions.Configure\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,Microsoft.Extensions.Configuration.IConfiguration)",
+            "properties": {
+              "CharCount": "3793"
+            },
+            "links": [
+              {
+                "title": "Documenta\u00E7\u00E3o da API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/10.0/dynamically-accessed-members-configuration.md",
+                "isCustom": false
+              }
+            ],
+            "line": 36,
+            "column": 3
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 8,
+      "properties": {
+        "appName": "ListaDeTarefa.Test",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net8.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": true,
+        "numberOfFiles": 22,
+        "numberOfCodeFiles": 20,
+        "linesTotal": 3436,
+        "linesOfCode": 1651,
+        "totalApiScanned": 2889,
+        "minLinesOfCodeToChange": 4,
+        "maxLinesOfCodeToChange": 4
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "445065b8-756f-4d0f-bbf1-9b1d24858edc",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Mvc.Testing, 8.0.26\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.15",
+              "protected": "Microsoft.AspNetCore.Mvc.Testing, 8.0.26\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+            "snippet": "Microsoft.AspNetCore.Mvc.Testing, 8.0.26\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Mvc.Testing, 8.0.26\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.AspNetCore.Mvc.Testing, and replace with new package Microsoft.AspNetCore.Mvc.Testing 10.0.15",
+            "label": "Microsoft.AspNetCore.Mvc.Testing 8.0.26",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Mvc.Testing",
+              "PackageVersion": "8.0.26",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "4e91f185-9590-4002-9e5f-3027f076b411",
+          "ruleId": "NuGet.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.InMemory, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.InMemory, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.InMemory, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.InMemory, 8.0.0\n\nRecomenda\u00E7\u00E3o:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.InMemory 8.0.0",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.InMemory",
+              "PackageVersion": "8.0.0",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ae1d87f2-2623-4c7c-b67b-b9a83dc2a449",
+          "ruleId": "NuGet.0005",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "xunit, 2.4.2\n\nRecomenda\u00E7\u00E3o:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+              "protected": "xunit, 2.4.2\n\nRecomenda\u00E7\u00E3o:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+            "snippet": "xunit, 2.4.2\n\nRecomenda\u00E7\u00E3o:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+            "protectedSnippet": "xunit, 2.4.2\n\nRecomenda\u00E7\u00E3o:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+            "label": "xunit 2.4.2",
+            "properties": {
+              "PackageId": "xunit",
+              "PackageVersion": "2.4.2",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c95b4211-2b33-4f3e-a897-e06065e73619",
+          "ruleId": "Project.0002",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+              "protected": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+            "snippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "protectedSnippet": "Estrutura de destino atual: net8.0\nEstrutura de destino recomendada: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net8.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "4af921f5-438d-4b40-be61-9657158c721f",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var recebido = await sinal.Task.WaitAsync(TimeSpan.FromSeconds(5));",
+              "protected": "M:System.TimeSpan.FromSeconds(System.Double)"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\Unit\\Events\\ProcessadorEventosServiceTests.cs",
+            "snippet": "var recebido = await sinal.Task.WaitAsync(TimeSpan.FromSeconds(5));",
+            "protectedSnippet": "M:System.TimeSpan.FromSeconds(System.Double)",
+            "label": "M:System.TimeSpan.FromSeconds(System.Double)",
+            "properties": {
+              "CharCount": "4463"
+            },
+            "links": [
+              {
+                "title": "Documenta\u00E7\u00E3o da API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 88,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "0d2cf551-50a0-4094-a11e-5375dbaea4c9",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var recebido = await sinal.Task.WaitAsync(TimeSpan.FromSeconds(5));",
+              "protected": "M:System.TimeSpan.FromSeconds(System.Double)"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\Unit\\Events\\ProcessadorEventosServiceTests.cs",
+            "snippet": "var recebido = await sinal.Task.WaitAsync(TimeSpan.FromSeconds(5));",
+            "protectedSnippet": "M:System.TimeSpan.FromSeconds(System.Double)",
+            "label": "M:System.TimeSpan.FromSeconds(System.Double)",
+            "properties": {
+              "CharCount": "4463"
+            },
+            "links": [
+              {
+                "title": "Documenta\u00E7\u00E3o da API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 60,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "7cb30bfe-8dc6-42e7-8bf0-7fe75aabef37",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var criacao = new DateTimeOffset(2025, 1, 1, 7, 0, 0, TimeSpan.FromHours(-3));",
+              "protected": "M:System.TimeSpan.FromHours(System.Double)"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\Unit\\Entities\\EstatisticaTarefaTests.cs",
+            "snippet": "var criacao = new DateTimeOffset(2025, 1, 1, 7, 0, 0, TimeSpan.FromHours(-3));",
+            "protectedSnippet": "M:System.TimeSpan.FromHours(System.Double)",
+            "label": "M:System.TimeSpan.FromHours(System.Double)",
+            "properties": {
+              "CharCount": "2257"
+            },
+            "links": [
+              {
+                "title": "Documenta\u00E7\u00E3o da API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 39,
+            "column": 12
+          }
+        },
+        {
+          "incidentId": "8760b92c-e3b0-479a-8291-42c6892a2d6a",
+          "ruleId": "Api.0002",
+          "description": "Breaking change: New TimeSpan.From*() overloads that take integers ",
+          "projectPath": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\ListaDeTarefa.Test.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Assert.Equal(TimeSpan.FromDays(7), periodo.Fim - periodo.Inicio);",
+              "protected": "M:System.TimeSpan.FromDays(System.Double)"
+            },
+            "kind": "File",
+            "path": "%USERPROFILE%\\source\\repos\\MatheusHenriqueSchumliak\\API-ListaDeTarefa\\ListaDeTarefa.Test\\Unit\\Services\\CalculadoraPeriodoSemanaTests.cs",
+            "snippet": "Assert.Equal(TimeSpan.FromDays(7), periodo.Fim - periodo.Inicio);",
+            "protectedSnippet": "M:System.TimeSpan.FromDays(System.Double)",
+            "label": "M:System.TimeSpan.FromDays(System.Double)",
+            "properties": {
+              "CharCount": "2439"
+            },
+            "links": [
+              {
+                "title": "Documenta\u00E7\u00E3o da API",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/core-libraries/9.0/timespan-from-overloads.md",
+                "isCustom": false
+              }
+            ],
+            "line": 55,
+            "column": 12
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "A estrutura de destino do projeto precisa ser alterada para a nova estrutura de destino que voc\u00EA selecionou para essa atualiza\u00E7\u00E3o.\n\nDurante a atualiza\u00E7\u00E3o, a estrutura de destino ser\u00E1 ajustada para a plataforma correspondente, quando aplic\u00E1vel. Em alguns casos, o projeto ter\u00E1 v\u00E1rias estruturas de destino ap\u00F3s\u00A0a atualiza\u00E7\u00E3o se estiver usando recursos que agora t\u00EAm suas pr\u00F3prias plataformas nas estruturas modernas do .NET (Windows, iOS, Android etc.).",
+      "label": "As estruturas de destino do projeto precisam ser alteradas",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Vis\u00E3o geral da portabilidade do .NET Framework para o .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": "SDKs do projeto .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "A atualiza\u00E7\u00E3o do pacote NuGet \u00E9 recomendada para a estrutura de destino selecionada.\n\nRecomenda-se que os pacotes padr\u00E3o do .NET tenham vers\u00F5es correspondentes \u00E0 vers\u00E3o do .NET que o projeto se destina.\n\nAlguns outros pacotes tamb\u00E9m s\u00E3o conhecidos por funcionar melhor para as estruturas de destino selecionadas.",
+      "label": "Recomenda-se a atualiza\u00E7\u00E3o do pacote NuGet",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0005": {
+      "id": "NuGet.0005",
+      "isFeature": false,
+      "description": "O pacote NuGet foi preterido.\n\nConsulte sua documenta\u00E7\u00E3o e verifique se h\u00E1 alguma orienta\u00E7\u00E3o para a substitui\u00E7\u00E3o da funcionalidade fornecida por esse pacote.",
+      "label": "O pacote NuGet foi preterido",
+      "severity": "Optional",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262531",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0001": {
+      "id": "Api.0001",
+      "isFeature": false,
+      "description": "A API \u00E9 incompat\u00EDvel em n\u00EDvel bin\u00E1rio com a vers\u00E3o selecionada do .NET: isso afeta os bin\u00E1rios existentes, muitas vezes exigindo recompila\u00E7\u00E3o, porque a API foi alterada de uma forma que impede o carregamento ou a execu\u00E7\u00E3o de bin\u00E1rios mais antigos.",
+      "label": "Bin\u00E1rio incompat\u00EDvel com a vers\u00E3o selecionada do .NET",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Altera\u00E7\u00F5es interruptivas no .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "A API \u00E9 incompat\u00EDvel com a origem para a vers\u00E3o selecionada do .NET: ela exige altera\u00E7\u00F5es de c\u00F3digo para ser compilada com sucesso ao ser direcionada para uma nova vers\u00E3o, como remover APIs obsoletas ou alterar assinaturas de m\u00E9todo.",
+      "label": "Origem incompat\u00EDvel com a vers\u00E3o selecionada do .NET",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Altera\u00E7\u00F5es interruptivas no .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}

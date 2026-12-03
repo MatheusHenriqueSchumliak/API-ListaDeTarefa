@@ -1,5 +1,6 @@
 ﻿using ListaDeTarefa.Domain.Entities.Base;
 using ListaDeTarefa.Domain.Enumerables;
+using ListaDeTarefa.Domain.Events;
 
 namespace ListaDeTarefa.Domain.Entities
 {
@@ -8,7 +9,8 @@ namespace ListaDeTarefa.Domain.Entities
 		public string Descricao { get; private set; }
 		public StatusTarefa Status { get; private set; }
 		public DateTimeOffset? DataConclusao { get; private set; }
-
+		public Guid? PessoaId { get; private set; }
+		public Pessoa? Pessoa { get; private set; }
 		public Tarefa() { }
 
 		public static Tarefa Criar(string descricao)
@@ -43,6 +45,25 @@ namespace ListaDeTarefa.Domain.Entities
 
 			Status = StatusTarefa.Concluido;
 			DataConclusao = DateTimeOffset.UtcNow;
+			DataAtualizacao = DateTimeOffset.UtcNow;
+
+			AdicionarEvento(new TarefaConcluidaEvento(Id, PessoaId, DataCriacao, DataConclusao.Value));
+		}
+
+		public void AtribuirPessoa(Pessoa pessoa)		{
+			if (pessoa == null)
+				throw new ArgumentNullException(nameof(pessoa), "Pessoa não pode ser nula.");
+			Pessoa = pessoa;
+			PessoaId = pessoa.Id;
+			DataAtualizacao = DateTimeOffset.UtcNow;
+
+			AdicionarEvento(new TarefaAtribuidaEvento(Id, pessoa.Id, Descricao, DateTimeOffset.UtcNow));
+		}
+
+		public void RemoverPessoa()
+		{
+			Pessoa = null;
+			PessoaId = null;
 			DataAtualizacao = DateTimeOffset.UtcNow;
 		}
 	}
