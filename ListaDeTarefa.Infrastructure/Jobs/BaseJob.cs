@@ -17,20 +17,24 @@ namespace ListaDeTarefa.Infrastructure.Jobs
         public async Task ExecutarAsync(CancellationToken cancellationToken)
         {
             var cronometro = Stopwatch.StartNew();
-            _logger.LogInformation("Job {Nome} iniciado.", Nome);
+            if (_logger.IsEnabled(LogLevel.Information))
+                _logger.LogInformation("Job {Nome} iniciado.", Nome);
 
             try
             {
                 await ExecutarJobAsync(cancellationToken);
-                _logger.LogInformation("Job {Nome} finalizado com sucesso em {Duracao} ms.", Nome, cronometro.ElapsedMilliseconds);
+                if (_logger.IsEnabled(LogLevel.Information))
+                    _logger.LogInformation("Job {Nome} finalizado com sucesso em {Duracao} ms.", Nome, cronometro.ElapsedMilliseconds);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
-                _logger.LogWarning("Job {Nome} cancelado após {Duracao} ms.", Nome, cronometro.ElapsedMilliseconds);
+                if (_logger.IsEnabled(LogLevel.Warning))
+                    _logger.LogWarning("Job {Nome} cancelado após {Duracao} ms.", Nome, cronometro.ElapsedMilliseconds);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Job {Nome} falhou após {Duracao} ms.", Nome, cronometro.ElapsedMilliseconds);
+                if (_logger.IsEnabled(LogLevel.Error))
+                    _logger.LogError(ex, "Job {Nome} falhou após {Duracao} ms.", Nome, cronometro.ElapsedMilliseconds);
             }
         }
     }

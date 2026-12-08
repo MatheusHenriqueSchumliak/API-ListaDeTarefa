@@ -72,21 +72,53 @@ namespace ListaDeTarefa.Test.Unit.Services
 		}
 
 		[Fact]
-		public async Task BuscarPorNome_DeveLancarNotImplementedException()
+		public async Task BuscarPorNome_DeveRetornarDto_IgnorandoMaiusculas()
 		{
-			await Assert.ThrowsAsync<NotImplementedException>(() => _service.BuscarPorNome("Ana"));
+			_repository.Setup(r => r.BuscarTodos()).ReturnsAsync([CriarPessoa()]);
+
+			var resultado = await _service.BuscarPorNome("ANA");
+
+			Assert.NotNull(resultado);
+			Assert.Equal("Ana", resultado!.Nome);
 		}
 
 		[Fact]
-		public async Task BuscarTodos_DeveLancarNotImplementedException()
+		public async Task BuscarPorNome_DeveRetornarNulo_QuandoNaoExiste()
 		{
-			await Assert.ThrowsAsync<NotImplementedException>(() => _service.BuscarTodos());
+			_repository.Setup(r => r.BuscarTodos()).ReturnsAsync([CriarPessoa()]);
+
+			Assert.Null(await _service.BuscarPorNome("Bruno"));
 		}
 
 		[Fact]
-		public async Task Remover_DeveLancarNotImplementedException()
+		public async Task BuscarTodos_DeveRetornarTodasAsPessoas()
 		{
-			await Assert.ThrowsAsync<NotImplementedException>(() => _service.Remover(Guid.NewGuid()));
+			_repository.Setup(r => r.BuscarTodos()).ReturnsAsync([CriarPessoa(), CriarPessoa()]);
+
+			var resultado = await _service.BuscarTodos();
+
+			Assert.Equal(2, resultado.Count());
+		}
+
+		[Fact]
+		public async Task Remover_DeveRemoverPessoa_QuandoExiste()
+		{
+			var pessoa = CriarPessoa();
+			_repository.Setup(r => r.BuscarPorId(pessoa.Id)).ReturnsAsync(pessoa);
+
+			await _service.Remover(pessoa.Id);
+
+			_repository.Verify(r => r.Remover(pessoa), Times.Once);
+		}
+
+		[Fact]
+		public async Task Remover_DeveLancarExcecao_QuandoNaoExiste()
+		{
+			var id = Guid.NewGuid();
+			_repository.Setup(r => r.BuscarPorId(id)).ReturnsAsync((Pessoa?)null);
+
+			await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.Remover(id));
+			_repository.Verify(r => r.Remover(It.IsAny<Pessoa>()), Times.Never);
 		}
 	}
 }

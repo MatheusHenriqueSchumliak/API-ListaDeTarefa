@@ -1,4 +1,4 @@
-using ListaDeTarefa.Application.DTOs.Pessoa;
+﻿using ListaDeTarefa.Application.DTOs.Pessoa;
 using ListaDeTarefa.Application.Factories;
 using ListaDeTarefa.Domain.Entities;
 using ListaDeTarefa.Domain.Enumerables;
@@ -31,6 +31,7 @@ namespace ListaDeTarefa.Test.Unit.Factories
 		{
 			var dto = new PessoaCreateDto
 			{
+				Id = Guid.NewGuid(),
 				Nome = "Ana",
 				Sobrenome = "Silva",
 				Email = "ana@email.com",
