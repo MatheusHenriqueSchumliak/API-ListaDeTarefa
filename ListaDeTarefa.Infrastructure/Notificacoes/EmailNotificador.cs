@@ -29,7 +29,8 @@ namespace ListaDeTarefa.Infrastructure.Notificacoes
 
             await cliente.SendMailAsync(email, cancellationToken);
 
-            _logger.LogInformation("E-mail enviado para a pessoa {PessoaId}.", pessoa.Id);
+            if (_logger.IsEnabled(LogLevel.Information))
+                _logger.LogInformation("E-mail enviado para a pessoa {PessoaId}.", pessoa.Id);
         }
     }
 }

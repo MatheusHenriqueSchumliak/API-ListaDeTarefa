@@ -19,9 +19,10 @@ namespace ListaDeTarefa.Infrastructure.Jobs
         {
             var relatorio = await _relatorioSemanalService.GerarRelatorioSemanal(_timeProvider.GetUtcNow());
 
-            _logger.LogInformation(
-                "Relatório da semana {InicioSemana:u} a {FimSemana:u}: {TotalCriadas} criadas, {TotalConcluidas} concluídas, {TotalPendentes} pendentes, taxa {TaxaConclusao}%.",
-                relatorio.InicioSemana, relatorio.FimSemana, relatorio.TotalCriadas, relatorio.TotalConcluidas, relatorio.TotalPendentes, relatorio.TaxaConclusao);
+            if (_logger.IsEnabled(LogLevel.Information))
+                _logger.LogInformation(
+                    "Relatório da semana {InicioSemana:u} a {FimSemana:u}: {TotalCriadas} criadas, {TotalConcluidas} concluídas, {TotalPendentes} pendentes, taxa {TaxaConclusao}%.",
+                    relatorio.InicioSemana, relatorio.FimSemana, relatorio.TotalCriadas, relatorio.TotalConcluidas, relatorio.TotalPendentes, relatorio.TaxaConclusao);
         }
     }
 }

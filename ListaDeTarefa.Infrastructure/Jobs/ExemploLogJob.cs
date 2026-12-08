@@ -8,7 +8,8 @@ namespace ListaDeTarefa.Infrastructure.Jobs
 
         protected override Task ExecutarJobAsync(CancellationToken cancellationToken)
         {
-            _logger.LogInformation("Olá! Sou um job de exemplo, executado em {DataHoraUtc}.", DateTimeOffset.UtcNow);
+            if (_logger.IsEnabled(LogLevel.Information))
+                _logger.LogInformation("Olá! Sou um job de exemplo, executado em {DataHoraUtc}.", DateTimeOffset.UtcNow);
             return Task.CompletedTask;
         }
     }

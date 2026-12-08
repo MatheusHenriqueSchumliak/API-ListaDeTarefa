@@ -13,27 +13,13 @@ namespace ListaDeTarefa.Infrastructure.Repository
 
         public async Task<RelatorioSemanal?> BuscarPorInicioSemana(DateTimeOffset inicioSemana)
         {
-            try
-            {
-                var inicioUtc = inicioSemana.ToUniversalTime();
-                return await _dbSet.FirstOrDefaultAsync(r => r.InicioSemana == inicioUtc);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(" ", ex);
-            }
+            var inicioUtc = inicioSemana.ToUniversalTime();
+            return await _dbSet.FirstOrDefaultAsync(r => r.InicioSemana == inicioUtc);
         }
 
         public async Task<RelatorioSemanal?> BuscarUltimo()
         {
-            try
-            {
-                return await _dbSet.OrderByDescending(r => r.InicioSemana).FirstOrDefaultAsync();
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(" ", ex);
-            }
+            return await _dbSet.OrderByDescending(r => r.InicioSemana).FirstOrDefaultAsync();
         }
     }
 }

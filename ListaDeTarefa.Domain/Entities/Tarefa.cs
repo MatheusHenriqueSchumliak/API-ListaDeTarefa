@@ -50,7 +50,8 @@ namespace ListaDeTarefa.Domain.Entities
 			AdicionarEvento(new TarefaConcluidaEvento(Id, PessoaId, DataCriacao, DataConclusao.Value));
 		}
 
-		public void AtribuirPessoa(Pessoa pessoa)		{
+		public void AtribuirPessoa(Pessoa pessoa)
+		{
 			if (pessoa == null)
 				throw new ArgumentNullException(nameof(pessoa), "Pessoa não pode ser nula.");
 			Pessoa = pessoa;

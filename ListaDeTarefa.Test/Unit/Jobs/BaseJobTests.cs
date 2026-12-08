@@ -14,6 +14,13 @@ namespace ListaDeTarefa.Test.Unit.Jobs
             protected override Task ExecutarJobAsync(CancellationToken cancellationToken) => acao(cancellationToken);
         }
 
+        private static Mock<ILogger> CriarLogger()
+        {
+            var logger = new Mock<ILogger>();
+            logger.Setup(l => l.IsEnabled(It.IsAny<LogLevel>())).Returns(true);
+            return logger;
+        }
+
         private static void VerificarLog(Mock<ILogger> logger, LogLevel nivel, Times vezes)
         {
             logger.Verify(l => l.Log(
@@ -27,7 +34,7 @@ namespace ListaDeTarefa.Test.Unit.Jobs
         [Fact]
         public async Task ExecutarAsync_DeveExecutarALogicaDoJob()
         {
-            var logger = new Mock<ILogger>();
+            var logger = CriarLogger();
             var executou = false;
             var job = new JobDeTeste(logger.Object, _ => { executou = true; return Task.CompletedTask; });
 
@@ -40,7 +47,7 @@ namespace ListaDeTarefa.Test.Unit.Jobs
         [Fact]
         public async Task ExecutarAsync_NaoDeveLancarExcecao_QuandoOJobFalha()
         {
-            var logger = new Mock<ILogger>();
+            var logger = CriarLogger();
             var job = new JobDeTeste(logger.Object, _ => throw new InvalidOperationException("falha"));
 
             var excecao = await Record.ExceptionAsync(() => job.ExecutarAsync(CancellationToken.None));
@@ -50,9 +57,29 @@ namespace ListaDeTarefa.Test.Unit.Jobs
         }
 
         [Fact]
-        public async Task ExecutarAsync_NaoDeveLancarExcecao_QuandoCancelado()
+        public async Task ExecutarAsync_NaoDeveRegistrarLogs_QuandoNiveisDesabilitados()
         {
             var logger = new Mock<ILogger>();
+            logger.Setup(l => l.IsEnabled(It.IsAny<LogLevel>())).Returns(false);
+            using var cts = new CancellationTokenSource();
+            cts.Cancel();
+
+            await new JobDeTeste(logger.Object, _ => Task.CompletedTask).ExecutarAsync(CancellationToken.None);
+            await new JobDeTeste(logger.Object, _ => throw new InvalidOperationException("falha")).ExecutarAsync(CancellationToken.None);
+            await new JobDeTeste(logger.Object, ct => Task.FromCanceled(ct)).ExecutarAsync(cts.Token);
+
+            logger.Verify(l => l.Log(
+                It.IsAny<LogLevel>(),
+                It.IsAny<EventId>(),
+                It.IsAny<It.IsAnyType>(),
+                It.IsAny<Exception?>(),
+                (Func<It.IsAnyType, Exception?, string>)It.IsAny<object>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task ExecutarAsync_NaoDeveLancarExcecao_QuandoCancelado()
+        {
+            var logger = CriarLogger();
             using var cts = new CancellationTokenSource();
             cts.Cancel();
             var job = new JobDeTeste(logger.Object, ct => Task.FromCanceled(ct));
