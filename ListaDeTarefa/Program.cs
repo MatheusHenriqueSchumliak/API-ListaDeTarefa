@@ -1,4 +1,3 @@
-
 using ListaDeTarefa.Infrastructure.DependencyInjection;
 using ListaDeTarefa.Application.DependencyInjection;
 using ListaDeTarefa.DependencyInjection;
@@ -35,18 +34,23 @@ namespace ListaDeTarefa
 
 			var app = builder.Build();
 
-			// Configure the HTTP request pipeline.
+			// Swagger habilitado também em produção
+			app.UseSwaggerDocumentation();
+
+			// No Azure, o HTTPS é terminado no proxy; só redireciona em desenvolvimento
 			if (app.Environment.IsDevelopment())
 			{
-				app.UseSwaggerDocumentation();
+				app.UseHttpsRedirection();
 			}
 
 			app.UseHttpsRedirection();
 
 			app.UseAuthorization();
 
-
 			app.MapControllers();
+
+			// Rota inicial
+			app.MapGet("/", () => Results.Ok("API Lista de Tarefa está funcionando!"));
 
 			app.Run();
 		}

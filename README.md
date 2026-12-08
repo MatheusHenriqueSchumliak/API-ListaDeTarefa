@@ -4,11 +4,14 @@
 Este é um projeto de API de Lista de Tarefas, onde os usuários podem gerenciar suas tarefas de forma eficaz.
 
 ## Tecnologias
-- .NET 8
+- .NET 10
 - ASP.NET Core Web API
 - Swagger/Swashbuckle
-- EF Core 8 (SQL Server)
+- EF Core 10 (PostgreSQL via Npgsql)
 - FluentValidation
+- Cronos (jobs agendados em background)
+- Health checks
+- Testes com xUnit, Moq e EF Core InMemory
 - Arquitetura em camadas (Domain/Application/Infrastructure)
 
 ## Tarefa
@@ -17,33 +20,58 @@ Este é um projeto de API de Lista de Tarefas, onde os usuários podem gerenciar
 - Implementar documentação utilizando Swagger.
 
 ## Observação sobre o Banco de Dados
-O projeto utiliza SQL Server LocalDB, configurado no arquivo appsettings.json.
+O projeto utiliza PostgreSQL. A connection string `ListaDeTarefaConnection` é configurada em `appsettings.json`, com base no modelo `appsettings.Example.json` (use User Secrets para senhas).
+
+## Configuração de E-mail
+A seção `Email` define `Ativo`, `Host`, `Porta`, `Usuario`, `Senha` e `Remetente`. O envio SMTP usa sempre SSL/TLS. Quando uma tarefa é atribuída a uma pessoa, ela é notificada por e-mail.
+
+## Jobs em Background
+A seção `Jobs` define o fuso horário (`FusoHorario`, padrão `America/Sao_Paulo`). Os jobs são agendados por expressões cron, incluindo a geração do relatório semanal. Eventos de domínio são processados em background por uma fila.
 
 ## Endpoints Básicos
-### CRUD Tarefas
-- **POST** /tarefas: Criar uma nova tarefa
-- **GET** /tarefas: Listar todas as tarefas
-- **GET** /tarefas/{id}: Recuperar uma tarefa específica
-- **GET** /tarefas/{descricao}: Busca por uma tarefa por descricao
-- **PUT** /tarefas/{id}: Atualizar uma tarefa
-- **DELETE** /tarefas/{id}: Deletar uma tarefa
+As rotas seguem o padrão `api/[controller]/[action]`; consulte o Swagger para os caminhos exatos.
+
+### Tarefa (`api/Tarefa`)
+- **POST**: Criar uma nova tarefa
+- **GET**: Listar todas as tarefas
+- **GET** /{id}: Recuperar uma tarefa específica
+- **GET** /{descricao}: Buscar tarefa por descrição
+- **PUT** /{id}: Atualizar uma tarefa
+- **DELETE** /{id}: Deletar uma tarefa
+
+### Pessoa (`api/Pessoa`)
+- **POST**: Criar uma pessoa
+- **GET** /{id}: Recuperar uma pessoa
+
+### Relatório Semanal (`api/RelatorioSemanal`)
+- **POST**: Gerar relatório semanal
+- **GET**: Obter o último relatório
+
+### Estatística de Tarefa (`api/EstatisticaTarefa`)
+- **GET** /{tarefaId}: Obter estatística de uma tarefa
 
 ### Valores de Status
 - P: Pendente
 - C: Concluída
 
 ## Arquitetura do projeto
-- **Domain:** Contém as entidades e regras de negócio.
-- **Application:** Contém a lógica de aplicação e os serviços.
-- **Infrastructure:** Contém a implementação da base de dados e outras dependências externas.
+- **Domain:** Contém as entidades, eventos e regras de negócio.
+- **Application:** Contém a lógica de aplicação, DTOs, validações e os serviços.
+- **Infrastructure:** Contém a base de dados, repositórios, jobs, eventos e notificações.
+- **API (ListaDeTarefa):** Controllers, Swagger e configuração.
+- **Test:** Testes unitários e de integração.
 
 ## Como Executar a API
-  - .NET 8 SDK instalado
-  - SQL Server configurado
+  - .NET 10 SDK instalado
+  - PostgreSQL configurado
+  - `appsettings.json` criado a partir de `appsettings.Example.json`
+
 Para rodar a API, execute os seguintes comandos:
 1. `dotnet restore`
 2. `dotnet build`
-3. `dotnet run`
+3. `dotnet run --project ListaDeTarefa`
+
+Para rodar os testes: `dotnet test`
 
 ## Comandos do EF Core
 - `dotnet ef migrations add AdicionaClasseTarefa --startup-project ../ListaDeTarefa`

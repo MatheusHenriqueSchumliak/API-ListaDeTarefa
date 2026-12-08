@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Internal;
 using ListaDeTarefa.Infrastructure.Context;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -14,7 +16,9 @@ namespace ListaDeTarefa.Test.Fixtures
 		{
 			builder.ConfigureServices(services =>
 			{
-				// Remove o DbContextPool e serviços relacionados
+                // Remove o DbContextPool e serviços relacionados
+                services.RemoveAll(typeof(IDbContextOptionsConfiguration<ListaDeTarefaContexto>));
+				services.RemoveAll(typeof(ListaDeTarefaContexto));
 				services.RemoveAll(typeof(DbContextOptions<ListaDeTarefaContexto>));
 				services.RemoveAll(typeof(IDbContextPool<ListaDeTarefaContexto>));
 				services.RemoveAll(typeof(IScopedDbContextLease<ListaDeTarefaContexto>));
@@ -24,13 +28,16 @@ namespace ListaDeTarefa.Test.Fixtures
 				{
 					options.UseInMemoryDatabase("TestDatabase");
 				});
+					});
+				}
 
-				// Garante que o banco seja criado
-				var serviceProvider = services.BuildServiceProvider();
-				using var scope = serviceProvider.CreateScope();
-				var db = scope.ServiceProvider.GetRequiredService<ListaDeTarefaContexto>();
-				db.Database.EnsureCreated();
-			});
-		}
+				protected override IHost CreateHost(IHostBuilder builder)
+				{
+					var host = base.CreateHost(builder);
+					using var scope = host.Services.CreateScope();
+					scope.ServiceProvider.GetRequiredService<ListaDeTarefaContexto>()
+						.Database.EnsureCreated();
+					return host;
+				}
 	}
 }

@@ -1,11 +1,12 @@
 ﻿using ListaDeTarefa.Domain.Entities.Base;
 using ListaDeTarefa.Domain.Enumerables;
+using ListaDeTarefa.Domain.Events;
 
 namespace ListaDeTarefa.Domain.Entities
 {
 	public class Tarefa : EntityBase
 	{
-		public string Descricao { get; private set; }
+		public string Descricao { get; private set; } = string.Empty;
 		public StatusTarefa Status { get; private set; }
 		public DateTimeOffset? DataConclusao { get; private set; }
 		public Guid? PessoaId { get; private set; }
@@ -45,6 +46,8 @@ namespace ListaDeTarefa.Domain.Entities
 			Status = StatusTarefa.Concluido;
 			DataConclusao = DateTimeOffset.UtcNow;
 			DataAtualizacao = DateTimeOffset.UtcNow;
+
+			AdicionarEvento(new TarefaConcluidaEvento(Id, PessoaId, DataCriacao, DataConclusao.Value));
 		}
 
 		public void AtribuirPessoa(Pessoa pessoa)
@@ -54,6 +57,8 @@ namespace ListaDeTarefa.Domain.Entities
 			Pessoa = pessoa;
 			PessoaId = pessoa.Id;
 			DataAtualizacao = DateTimeOffset.UtcNow;
+
+			AdicionarEvento(new TarefaAtribuidaEvento(Id, pessoa.Id, Descricao, DateTimeOffset.UtcNow));
 		}
 
 		public void RemoverPessoa()
