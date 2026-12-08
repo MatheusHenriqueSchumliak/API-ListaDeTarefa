@@ -13,14 +13,7 @@ namespace ListaDeTarefa.Infrastructure.Repository
 
         public async Task<EstatisticaTarefa?> BuscarPorTarefaId(Guid tarefaId)
         {
-            try
-            {
-                return await _dbSet.FirstOrDefaultAsync(e => e.TarefaId == tarefaId);
-            }
-            catch (Exception ex)
-            {
-                throw new Exception(" ", ex);
-            }
+            return await _dbSet.FirstOrDefaultAsync(e => e.TarefaId == tarefaId);
         }
     }
 }

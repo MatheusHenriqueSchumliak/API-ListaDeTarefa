@@ -35,7 +35,6 @@ namespace ListaDeTarefa.Application.Services
 
 		public async Task<TarefaDto> Adicionar(TarefaCreateDto createDto)
 		{
-			// Regra: Não permitir cadastro com descrição duplicada
 			var existente = await _tarefaRepository.BuscarPorDescricao(createDto.Descricao);
 			if (existente != null)
 				throw new InvalidOperationException("Já existe uma tarefa com essa descrição.");
@@ -51,12 +50,10 @@ namespace ListaDeTarefa.Application.Services
 			if (tarefa is null)
 				throw new KeyNotFoundException("Tarefa não encontrada.");
 
-			// Regra: Não permitir descrição duplicada (exceto para a própria tarefa)
 			var existente = await _tarefaRepository.BuscarPorDescricao(updateDto.Descricao);
 			if (existente != null && existente.Id != id)
 				throw new InvalidOperationException("Já existe uma tarefa com essa descrição.");
 
-			// Validação: Só permite alterar para 'C'
 			if (updateDto.Status != (char)StatusTarefa.Concluido)
 				throw new InvalidOperationException("O status só pode ser alterado para 'C' (Concluído).");
 
