@@ -36,8 +36,11 @@ namespace ListaDeTarefa.Infrastructure.Jobs
 
             var proximas = agenda.ToDictionary(a => a.Key, a => CalcularProxima(a.Value, fuso));
 
-            foreach (var (nome, proxima) in proximas)
-                _logger.LogInformation("Job {Nome} agendado. Próxima execução: {Proxima}.", nome, proxima);
+            if (_logger.IsEnabled(LogLevel.Information))
+            {
+                foreach (var (nome, proxima) in proximas)
+                    _logger.LogInformation("Job {Nome} agendado. Próxima execução: {Proxima}.", nome, proxima);
+            }
 
             while (!stoppingToken.IsCancellationRequested)
             {

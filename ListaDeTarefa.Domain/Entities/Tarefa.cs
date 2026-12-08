@@ -6,7 +6,7 @@ namespace ListaDeTarefa.Domain.Entities
 {
 	public class Tarefa : EntityBase
 	{
-		public string Descricao { get; private set; }
+		public string Descricao { get; private set; } = string.Empty;
 		public StatusTarefa Status { get; private set; }
 		public DateTimeOffset? DataConclusao { get; private set; }
 		public Guid? PessoaId { get; private set; }
