@@ -22,12 +22,8 @@ namespace ListaDeTarefa.Infrastructure.DependencyInjection
 		public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
 		{
 			var connectionString = configuration.GetConnectionString("ListaDeTarefaConnection");
-            // 🔍 DIAGNÓSTICO - Adicione estas linhas
-            //Console.WriteLine("=================================");
-            //Console.WriteLine($"Connection String: {connectionString}");
-            //Console.WriteLine("=================================");
 
-            services.AddDbContext<ListaDeTarefaContexto>(options =>
+			services.AddDbContext<ListaDeTarefaContexto>(options =>
 				options.UseNpgsql(connectionString)
 					   .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
 			);

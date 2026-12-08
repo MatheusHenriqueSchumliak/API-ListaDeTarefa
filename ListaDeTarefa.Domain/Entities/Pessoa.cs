@@ -5,11 +5,11 @@ namespace ListaDeTarefa.Domain.Entities
 {
 	public class Pessoa : EntityBase
 	{
-		public string Nome { get; private set; }
-		public string Sobrenome { get; private set; }
-		public string Email { get; private set; }
-		public string Telefone { get; private set; }
-		public string WhatsApp { get; private set; }
+		public string Nome { get; private set; } = string.Empty;
+		public string Sobrenome { get; private set; } = string.Empty;
+		public string Email { get; private set; } = string.Empty;
+		public string Telefone { get; private set; } = string.Empty;
+		public string WhatsApp { get; private set; } = string.Empty;
 		public DateTimeOffset DataNascimento { get; private set; }
 		public TipoPessoa TipoPessoa { get; private set; }
 		public ICollection<Tarefa> Tarefas { get; private set; } = new List<Tarefa>();
