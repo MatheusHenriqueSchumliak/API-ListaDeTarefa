@@ -1,4 +1,4 @@
-﻿using ListaDeTarefa.Application.Interfaces.IRepository;
+using ListaDeTarefa.Application.Interfaces.IRepository;
 using ListaDeTarefa.Application.Interfaces.IService;
 using ListaDeTarefa.Application.Interfaces;
 using ListaDeTarefa.Infrastructure.Jobs;
@@ -63,6 +63,7 @@ namespace ListaDeTarefa.Infrastructure.DependencyInjection
 			services.AddScoped<IDespachanteEventos, DespachanteEventosEmFila>();
 			services.AddHostedService<ProcessadorEventosService>();
 			services.AddScoped<LogNotificador>();
+			services.AddScoped<ISmtpEnviador, SmtpEnviador>();
 			services.AddScoped<EmailNotificador>();
 			services.AddScoped<INotificador>(sp => sp.GetRequiredService<IOptions<EmailOptions>>().Value.Ativo
 				? sp.GetRequiredService<EmailNotificador>()
