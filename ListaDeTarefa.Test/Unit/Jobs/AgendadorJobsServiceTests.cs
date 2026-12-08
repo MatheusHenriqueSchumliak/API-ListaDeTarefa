@@ -229,6 +229,27 @@ namespace ListaDeTarefa.Test.Unit.Jobs
 		}
 
 		[Fact]
+		public async Task GerarRelatorioSemanalJob_DeveRegistrarLog_QuandoInformationHabilitado()
+		{
+			var agora = new DateTimeOffset(2025, 6, 9, 3, 0, 0, TimeSpan.Zero);
+			var tempo = new FakeTimeProvider(agora);
+			var servico = new Mock<IRelatorioSemanalService>();
+			servico.Setup(s => s.GerarRelatorioSemanal(agora)).ReturnsAsync(new RelatorioSemanalDto());
+			var logger = new Mock<Microsoft.Extensions.Logging.ILogger<GerarRelatorioSemanalJob>>();
+			logger.Setup(l => l.IsEnabled(It.IsAny<Microsoft.Extensions.Logging.LogLevel>())).Returns(true);
+			var job = new GerarRelatorioSemanalJob(servico.Object, tempo, logger.Object);
+
+			await job.ExecutarAsync(CancellationToken.None);
+
+			logger.Verify(l => l.Log(
+				Microsoft.Extensions.Logging.LogLevel.Information,
+				It.IsAny<Microsoft.Extensions.Logging.EventId>(),
+				It.IsAny<It.IsAnyType>(),
+				null,
+				It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.AtLeastOnce);
+		}
+
+		[Fact]
 		public void TimeProviderComFuso_DeveExporFusoInformado()
 		{
 			var fuso = TimeZoneInfo.Utc;
