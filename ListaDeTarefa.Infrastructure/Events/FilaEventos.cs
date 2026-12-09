@@ -17,5 +17,7 @@ namespace ListaDeTarefa.Infrastructure.Events
 
         public IAsyncEnumerable<IEventoDominio> LerTodosAsync(CancellationToken cancellationToken)
             => _canal.Reader.ReadAllAsync(cancellationToken);
+
+        public bool Completar() => _canal.Writer.TryComplete();
     }
 }
