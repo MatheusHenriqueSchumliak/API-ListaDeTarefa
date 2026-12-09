@@ -37,6 +37,16 @@ namespace ListaDeTarefa.Application.Services
 			return pessoas.Select(PessoaFactory.EntidadeParaDto).ToList();
 		}
 
+		public async Task Atualizar(Guid id, PessoaUpdateDto updateDto)
+		{
+			var pessoa = await _pessoaRepository.BuscarPorId(id);
+			if (pessoa is null)
+				throw new KeyNotFoundException("Pessoa não encontrada.");
+
+			PessoaFactory.UpdateDtoParaEntidade(pessoa, updateDto);
+			await _pessoaRepository.Atualizar(pessoa);
+		}
+
 		public async Task Remover(Guid id)
 		{
 			var pessoa = await _pessoaRepository.BuscarPorId(id);

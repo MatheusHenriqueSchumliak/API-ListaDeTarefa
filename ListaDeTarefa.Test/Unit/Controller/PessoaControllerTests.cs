@@ -82,5 +82,101 @@ namespace ListaDeTarefa.Test.Unit.Controllers
 			var bad = Assert.IsType<BadRequestObjectResult>(resultado.Result);
 			Assert.Equal("inválido", bad.Value);
 		}
+
+		[Fact]
+		public async Task BuscarTodos_DeveRetornarOk_ComLista()
+		{
+			var lista = new List<PessoaDto> { new() { Id = Guid.NewGuid(), Nome = "Ana" } };
+			_service.Setup(s => s.BuscarTodos()).ReturnsAsync(lista);
+
+			var resultado = await _controller.BuscarTodos();
+
+			var ok = Assert.IsType<OkObjectResult>(resultado.Result);
+			Assert.Same(lista, ok.Value);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveRetornarBadRequest_QuandoIdVazio()
+		{
+			var resultado = await _controller.Atualizar(Guid.Empty, new PessoaUpdateDto());
+
+			Assert.IsType<BadRequestObjectResult>(resultado);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveRetornarNotFound_QuandoNaoExiste()
+		{
+			var id = Guid.NewGuid();
+			var dto = new PessoaUpdateDto();
+			_service.Setup(s => s.Atualizar(id, dto)).ThrowsAsync(new KeyNotFoundException());
+
+			var resultado = await _controller.Atualizar(id, dto);
+
+			Assert.IsType<NotFoundResult>(resultado);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveRetornarBadRequest_QuandoServicoLancaArgumentException()
+		{
+			var id = Guid.NewGuid();
+			var dto = new PessoaUpdateDto();
+			_service.Setup(s => s.Atualizar(id, dto)).ThrowsAsync(new ArgumentException("inválido"));
+
+			var resultado = await _controller.Atualizar(id, dto);
+
+			var bad = Assert.IsType<BadRequestObjectResult>(resultado);
+			Assert.Equal("inválido", bad.Value);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveRetornarBadRequest_QuandoDtoNulo()
+		{
+			var resultado = await _controller.Atualizar(Guid.NewGuid(), null!);
+
+			Assert.IsType<BadRequestObjectResult>(resultado);
+			_service.Verify(s => s.Atualizar(It.IsAny<Guid>(), It.IsAny<PessoaUpdateDto>()), Times.Never);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveRetornarNoContent_QuandoValido()
+		{
+			var id = Guid.NewGuid();
+			var dto = new PessoaUpdateDto();
+
+			var resultado = await _controller.Atualizar(id, dto);
+
+			Assert.IsType<NoContentResult>(resultado);
+			_service.Verify(s => s.Atualizar(id, dto), Times.Once);
+		}
+
+		[Fact]
+		public async Task Remover_DeveRetornarBadRequest_QuandoIdVazio()
+		{
+			var resultado = await _controller.Remover(Guid.Empty);
+
+			Assert.IsType<BadRequestObjectResult>(resultado);
+		}
+
+		[Fact]
+		public async Task Remover_DeveRetornarNotFound_QuandoNaoExiste()
+		{
+			var id = Guid.NewGuid();
+			_service.Setup(s => s.Remover(id)).ThrowsAsync(new KeyNotFoundException());
+
+			var resultado = await _controller.Remover(id);
+
+			Assert.IsType<NotFoundResult>(resultado);
+		}
+
+		[Fact]
+		public async Task Remover_DeveRetornarNoContent_QuandoExiste()
+		{
+			var id = Guid.NewGuid();
+
+			var resultado = await _controller.Remover(id);
+
+			Assert.IsType<NoContentResult>(resultado);
+			_service.Verify(s => s.Remover(id), Times.Once);
+		}
 	}
 }

@@ -19,5 +19,8 @@ namespace ListaDeTarefa.Application.Factories
 
 		public static Pessoa CreateDtoParaEntidade(PessoaCreateDto dto) =>
 			Pessoa.Criar(dto.Nome, dto.Sobrenome, dto.Email, dto.Telefone, dto.WhatsApp, dto.DataNascimento, TipoPessoa.Cliente);
+
+		public static void UpdateDtoParaEntidade(Pessoa pessoa, PessoaUpdateDto dto) =>
+			pessoa.Atualizar(dto.Nome, dto.Sobrenome, dto.Email, dto.Telefone, dto.WhatsApp, dto.DataNascimento);
 	}
 }
