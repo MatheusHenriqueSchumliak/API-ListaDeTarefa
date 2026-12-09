@@ -2,6 +2,7 @@ using ListaDeTarefa.Application.Interfaces;
 using ListaDeTarefa.Domain.Events;
 using ListaDeTarefa.Infrastructure.Events;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
@@ -63,6 +64,33 @@ namespace ListaDeTarefa.Test.Unit.Events
             // Assert
             Assert.Equal(_evento, recebido);
             await processador.StopAsync(CancellationToken.None);
+        }
+
+        [Fact]
+        public async Task Processador_DeveRegistrarErroEContinuar_QuandoDespachanteNaoPodeSerResolvido()
+        {
+            // Arrange
+            var fila = new FilaEventos();
+            var erro = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var logger = new Mock<ILogger<ProcessadorEventosService>>();
+            logger.Setup(l => l.Log(
+                LogLevel.Error,
+                It.IsAny<EventId>(),
+                It.IsAny<It.IsAnyType>(),
+                It.IsAny<Exception?>(),
+                (Func<It.IsAnyType, Exception?, string>)It.IsAny<object>()))
+                .Callback(() => erro.TrySetResult());
+            using var provider = new ServiceCollection().BuildServiceProvider();
+            var processador = new ProcessadorEventosService(fila, provider.GetRequiredService<IServiceScopeFactory>(), logger.Object);
+            await processador.StartAsync(CancellationToken.None);
+
+            // Act
+            await new DespachanteEventosEmFila(fila).DespacharAsync([_evento]);
+            await erro.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            await processador.StopAsync(CancellationToken.None);
+
+            // Assert
+            Assert.False(processador.ExecuteTask!.IsFaulted);
         }
 
         [Fact]

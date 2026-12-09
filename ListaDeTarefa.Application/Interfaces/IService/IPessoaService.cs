@@ -7,6 +7,7 @@ namespace ListaDeTarefa.Application.Interfaces.IService
 		Task<IEnumerable<PessoaDto>> BuscarTodos();
 		Task<PessoaDto?> BuscarPorId(Guid id);
 		Task<PessoaDto> Adicionar(PessoaCreateDto createDto);
+		Task Atualizar(Guid id, PessoaUpdateDto updateDto);
 		Task Remover(Guid id);
 		Task<PessoaDto?> BuscarPorNome(string nome);
 	}

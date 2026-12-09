@@ -30,9 +30,9 @@ namespace ListaDeTarefa.Infrastructure.Events
                     }
                 }
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException ex)
             {
-                _logger.LogInformation("Processador de eventos finalizado.");
+                _logger.LogInformation(ex, "Processador de eventos finalizado.");
             }
         }
     }

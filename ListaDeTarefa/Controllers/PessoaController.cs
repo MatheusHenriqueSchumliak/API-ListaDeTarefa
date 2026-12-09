@@ -10,6 +10,13 @@ namespace ListaDeTarefa.Controllers
     {
         private readonly IPessoaService _pessoaService = pessoaService;
 
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<PessoaDto>>> BuscarTodos()
+        {
+            var pessoas = await _pessoaService.BuscarTodos();
+            return Ok(pessoas);
+        }
+
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<PessoaDto>> BuscarPorId(Guid id)
         {
@@ -38,6 +45,47 @@ namespace ListaDeTarefa.Controllers
             catch (ArgumentException ex)
             {
                 return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpPut("{id:guid}")]
+        public async Task<IActionResult> Atualizar(Guid id, [FromBody] PessoaUpdateDto dto)
+        {
+            if (id == Guid.Empty)
+                return BadRequest("Id inválido.");
+
+            if (dto == null)
+                return BadRequest("Dados obrigatórios não informados.");
+
+            try
+            {
+                await _pessoaService.Atualizar(id, dto);
+                return NoContent();
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Remover(Guid id)
+        {
+            if (id == Guid.Empty)
+                return BadRequest("Id inválido.");
+
+            try
+            {
+                await _pessoaService.Remover(id);
+                return NoContent();
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
             }
         }
     }

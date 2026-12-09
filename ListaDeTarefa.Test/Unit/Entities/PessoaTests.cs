@@ -35,18 +35,59 @@ namespace ListaDeTarefa.Test.Unit.Entities
 			Assert.Equal(string.Empty, pessoa.WhatsApp);
 		}
 
+		public static TheoryData<string, string, string, string, string, string> CamposObrigatoriosVazios => new()
+		{
+			{ "", "Silva", "a@a.com", "1", "1", "nome" },
+			{ "Ana", " ", "a@a.com", "1", "1", "sobrenome" },
+			{ "Ana", "Silva", "", "1", "1", "email" },
+			{ "Ana", "Silva", "a@a.com", "  ", "1", "telefone" },
+			{ "Ana", "Silva", "a@a.com", "1", "", "whatsapp" }
+		};
+
+		private static Pessoa CriarPessoaPadrao(TipoPessoa tipo = TipoPessoa.Cliente) =>
+			Pessoa.Criar("Ana", "Silva", "ana@email.com", "1133334444", "11999999999", _nascimento, tipo);
+
 		[Theory]
-		[InlineData("", "Silva", "a@a.com", "1", "1", "nome")]
-		[InlineData("Ana", " ", "a@a.com", "1", "1", "sobrenome")]
-		[InlineData("Ana", "Silva", "", "1", "1", "email")]
-		[InlineData("Ana", "Silva", "a@a.com", "  ", "1", "telefone")]
-		[InlineData("Ana", "Silva", "a@a.com", "1", "", "whatsapp")]
+		[MemberData(nameof(CamposObrigatoriosVazios))]
 		public void Criar_DeveLancarExcecao_QuandoCampoObrigatorioVazio(string nome, string sobrenome, string email, string telefone, string whatsapp, string parametro)
 		{
 			var excecao = Assert.Throws<ArgumentException>(() =>
 				Pessoa.Criar(nome, sobrenome, email, telefone, whatsapp, _nascimento, TipoPessoa.Cliente));
 
 			Assert.Equal(parametro, excecao.ParamName);
+		}
+
+		[Fact]
+		public void Atualizar_DeveAlterarDadosEDefinirDataAtualizacao()
+		{
+			var pessoa = CriarPessoaPadrao(TipoPessoa.Profissional);
+			var novoNascimento = new DateTimeOffset(1995, 3, 10, 0, 0, 0, TimeSpan.Zero);
+
+			pessoa.Atualizar("Bia", "Souza", "bia@email.com", "1144445555", "11888888888", novoNascimento);
+
+			Assert.Equal("Bia", pessoa.Nome);
+			Assert.Equal("Souza", pessoa.Sobrenome);
+			Assert.Equal("bia@email.com", pessoa.Email);
+			Assert.Equal("1144445555", pessoa.Telefone);
+			Assert.Equal("11888888888", pessoa.WhatsApp);
+			Assert.Equal(novoNascimento, pessoa.DataNascimento);
+			Assert.Equal(TipoPessoa.Profissional, pessoa.TipoPessoa);
+			Assert.NotNull(pessoa.DataAtualizacao);
+		}
+
+		[Theory]
+		[MemberData(nameof(CamposObrigatoriosVazios))]
+		public void Atualizar_DeveLancarExcecaoEManterDados_QuandoCampoObrigatorioVazio(string nome, string sobrenome, string email, string telefone, string whatsapp, string parametro)
+		{
+			var pessoa = CriarPessoaPadrao();
+
+			var excecao = Assert.Throws<ArgumentException>(() =>
+				pessoa.Atualizar(nome, sobrenome, email, telefone, whatsapp, _nascimento.AddYears(1)));
+
+			Assert.Equal(parametro, excecao.ParamName);
+			Assert.Equal("ana@email.com", pessoa.Email);
+			Assert.Equal(_nascimento, pessoa.DataNascimento);
+			Assert.Null(pessoa.DataAtualizacao);
 		}
 	}
 }

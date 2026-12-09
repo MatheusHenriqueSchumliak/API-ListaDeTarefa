@@ -56,5 +56,41 @@ namespace ListaDeTarefa.Test.Unit.Factories
 		{
 			Assert.Throws<ArgumentException>(() => PessoaFactory.CreateDtoParaEntidade(new PessoaCreateDto()));
 		}
+
+		[Fact]
+		public void UpdateDtoParaEntidade_DeveAplicarDadosSemAlterarTipoEId()
+		{
+			var pessoa = Pessoa.Criar("Ana", "Silva", "ana@email.com", "1133334444", "11999999999", _nascimento, TipoPessoa.Profissional);
+			var id = pessoa.Id;
+			var novoNascimento = new DateTimeOffset(1995, 3, 10, 0, 0, 0, TimeSpan.Zero);
+			var dto = new PessoaUpdateDto
+			{
+				Nome = "Bia",
+				Sobrenome = "Souza",
+				Email = "bia@email.com",
+				Telefone = "1144445555",
+				WhatsApp = "11888888888",
+				DataNascimento = novoNascimento
+			};
+
+			PessoaFactory.UpdateDtoParaEntidade(pessoa, dto);
+
+			Assert.Equal(id, pessoa.Id);
+			Assert.Equal("Bia", pessoa.Nome);
+			Assert.Equal("Souza", pessoa.Sobrenome);
+			Assert.Equal("bia@email.com", pessoa.Email);
+			Assert.Equal("1144445555", pessoa.Telefone);
+			Assert.Equal("11888888888", pessoa.WhatsApp);
+			Assert.Equal(novoNascimento, pessoa.DataNascimento);
+			Assert.Equal(TipoPessoa.Profissional, pessoa.TipoPessoa);
+		}
+
+		[Fact]
+		public void UpdateDtoParaEntidade_DeveLancarExcecao_QuandoDtoInvalido()
+		{
+			var pessoa = Pessoa.Criar("Ana", "Silva", "ana@email.com", "1133334444", "11999999999", _nascimento, TipoPessoa.Cliente);
+
+			Assert.Throws<ArgumentException>(() => PessoaFactory.UpdateDtoParaEntidade(pessoa, new PessoaUpdateDto()));
+		}
 	}
 }

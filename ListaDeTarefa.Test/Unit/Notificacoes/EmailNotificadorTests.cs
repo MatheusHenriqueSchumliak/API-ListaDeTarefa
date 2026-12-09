@@ -2,6 +2,7 @@ using System.Net.Mail;
 using ListaDeTarefa.Domain.Entities;
 using ListaDeTarefa.Domain.Enumerables;
 using ListaDeTarefa.Infrastructure.Notificacoes;
+using ListaDeTarefa.Test.Fixtures;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -90,6 +91,19 @@ namespace ListaDeTarefa.Test.Unit.Notificacoes
 			using var email = new MailMessage("remetente@teste.com", "ana@teste.com", "assunto", "mensagem");
 
 			await Assert.ThrowsAnyAsync<Exception>(() => enviador.EnviarAsync(email));
+		}
+
+		[Fact]
+		public async Task SmtpEnviador_DeveEntregarMensagemAoServidor_QuandoDisponivel()
+		{
+			using var servidor = new ServidorSmtpFalso();
+			var enviador = new SmtpEnviador(Options.Create(new EmailOptions { Host = "localhost", Porta = servidor.Porta, Usuario = "usuario", Senha = "senha" }));
+			using var email = new MailMessage("remetente@teste.com", "ana@teste.com", "assunto", "mensagem");
+
+			await enviador.EnviarAsync(email);
+			var comandos = await servidor.Comandos.WaitAsync(TimeSpan.FromSeconds(10));
+
+			Assert.Contains(comandos, c => c.Contains("ana@teste.com", StringComparison.Ordinal));
 		}
 	}
 }

@@ -17,6 +17,26 @@ namespace ListaDeTarefa.Domain.Entities
 
 		public static Pessoa Criar(string nome, string sobrenome, string email, string telefone, string whatsapp, DateTimeOffset dataNascimento, TipoPessoa tipoPessoa)
 		{
+			ValidarDados(nome, sobrenome, email, telefone, whatsapp);
+
+			return new Pessoa { Nome = nome, Sobrenome = sobrenome, Email = email, Telefone = telefone, WhatsApp = whatsapp, DataNascimento = dataNascimento, TipoPessoa = tipoPessoa };
+		}
+
+		public void Atualizar(string nome, string sobrenome, string email, string telefone, string whatsapp, DateTimeOffset dataNascimento)
+		{
+			ValidarDados(nome, sobrenome, email, telefone, whatsapp);
+
+			Nome = nome;
+			Sobrenome = sobrenome;
+			Email = email;
+			Telefone = telefone;
+			WhatsApp = whatsapp;
+			DataNascimento = dataNascimento;
+			DataAtualizacao = DateTimeOffset.UtcNow;
+		}
+
+		private static void ValidarDados(string nome, string sobrenome, string email, string telefone, string whatsapp)
+		{
 			if (string.IsNullOrWhiteSpace(nome))
 				throw new ArgumentException("O nome não pode ser vazio.", nameof(nome));
 			if (string.IsNullOrWhiteSpace(sobrenome))
@@ -27,10 +47,6 @@ namespace ListaDeTarefa.Domain.Entities
 				throw new ArgumentException("O telefone não pode ser vazio.", nameof(telefone));
 			if (string.IsNullOrWhiteSpace(whatsapp))
 				throw new ArgumentException("O WhatsApp não pode ser vazio.", nameof(whatsapp));
-
-			return new Pessoa { Nome = nome, Sobrenome = sobrenome, Email = email, Telefone = telefone, WhatsApp = whatsapp, DataNascimento = dataNascimento, TipoPessoa = tipoPessoa };
 		}
-
-
 	}
 }

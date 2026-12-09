@@ -120,5 +120,48 @@ namespace ListaDeTarefa.Test.Unit.Services
 			await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.Remover(id));
 			_repository.Verify(r => r.Remover(It.IsAny<Pessoa>()), Times.Never);
 		}
+
+		[Fact]
+		public async Task Atualizar_DeveAtualizarPessoa_QuandoExiste()
+		{
+			var pessoa = CriarPessoa();
+			_repository.Setup(r => r.BuscarPorId(pessoa.Id)).ReturnsAsync(pessoa);
+			var dto = new PessoaUpdateDto
+			{
+				Nome = "Bia",
+				Sobrenome = "Souza",
+				Email = "bia@email.com",
+				Telefone = "1144445555",
+				WhatsApp = "11888888888",
+				DataNascimento = DateTimeOffset.UtcNow.AddYears(-25)
+			};
+
+			await _service.Atualizar(pessoa.Id, dto);
+
+			Assert.Equal("Bia", pessoa.Nome);
+			Assert.Equal("bia@email.com", pessoa.Email);
+			Assert.NotNull(pessoa.DataAtualizacao);
+			_repository.Verify(r => r.Atualizar(pessoa), Times.Once);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveLancarExcecao_QuandoNaoExiste()
+		{
+			var id = Guid.NewGuid();
+			_repository.Setup(r => r.BuscarPorId(id)).ReturnsAsync((Pessoa?)null);
+
+			await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.Atualizar(id, new PessoaUpdateDto()));
+			_repository.Verify(r => r.Atualizar(It.IsAny<Pessoa>()), Times.Never);
+		}
+
+		[Fact]
+		public async Task Atualizar_DeveLancarArgumentException_QuandoDadosInvalidos()
+		{
+			var pessoa = CriarPessoa();
+			_repository.Setup(r => r.BuscarPorId(pessoa.Id)).ReturnsAsync(pessoa);
+
+			await Assert.ThrowsAsync<ArgumentException>(() => _service.Atualizar(pessoa.Id, new PessoaUpdateDto()));
+			_repository.Verify(r => r.Atualizar(It.IsAny<Pessoa>()), Times.Never);
+		}
 	}
 }

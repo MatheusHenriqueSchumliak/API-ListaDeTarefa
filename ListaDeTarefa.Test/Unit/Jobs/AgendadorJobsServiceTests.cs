@@ -182,6 +182,39 @@ namespace ListaDeTarefa.Test.Unit.Jobs
 
 			job.Verify(j => j.ExecutarAsync(It.IsAny<CancellationToken>()), Times.Never);
 		}
+		[Fact]
+		public async Task ExecuteAsync_DeveExecutarImediatamente_QuandoProximaOcorrenciaJaVenceu()
+		{
+			var tempo = new FakeTimeProvider(_inicio);
+			var executou = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+			var job = CriarJob("Atrasado", () => { executou.TrySetResult(); return Task.CompletedTask; });
+			var agendamentos = new Dictionary<string, JobAgendamentoOptions>
+			{
+				["Atrasado"] = new() { Cron = "* * * * *", Ativo = true }
+			};
+			var avancou = 0;
+			var logger = new Mock<ILogger<AgendadorJobsService>>();
+			logger.Setup(l => l.IsEnabled(It.IsAny<LogLevel>())).Returns(true);
+			logger.Setup(l => l.Log(
+				LogLevel.Information,
+				It.IsAny<EventId>(),
+				It.IsAny<It.IsAnyType>(),
+				It.IsAny<Exception?>(),
+				(Func<It.IsAnyType, Exception?, string>)It.IsAny<object>()))
+				.Callback(() =>
+				{
+					if (Interlocked.Exchange(ref avancou, 1) == 0)
+						tempo.Advance(TimeSpan.FromMinutes(5));
+				});
+			var opcoes = Options.Create(new JobsOptions { FusoHorario = "UTC", Agendamentos = agendamentos });
+			var servico = new AgendadorJobsService(CriarScopeFactory([job.Object]), opcoes, tempo, logger.Object);
+
+			await servico.StartAsync(CancellationToken.None);
+			await executou.Task.WaitAsync(TimeSpan.FromSeconds(5));
+			await servico.StopAsync(CancellationToken.None);
+
+			job.Verify(j => j.ExecutarAsync(It.IsAny<CancellationToken>()), Times.AtLeastOnce);
+		}
 	}
 
 	public class JobsSimplesTests
