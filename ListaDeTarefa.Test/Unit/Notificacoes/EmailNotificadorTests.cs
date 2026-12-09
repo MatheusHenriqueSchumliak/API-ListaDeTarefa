@@ -1,9 +1,8 @@
-using System.Net;
 using System.Net.Mail;
-using System.Net.Sockets;
 using ListaDeTarefa.Domain.Entities;
 using ListaDeTarefa.Domain.Enumerables;
 using ListaDeTarefa.Infrastructure.Notificacoes;
+using ListaDeTarefa.Test.Fixtures;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -98,80 +97,13 @@ namespace ListaDeTarefa.Test.Unit.Notificacoes
 		public async Task SmtpEnviador_DeveEntregarMensagemAoServidor_QuandoDisponivel()
 		{
 			using var servidor = new ServidorSmtpFalso();
-			var enviador = new SmtpEnviador(Options.Create(new EmailOptions { Host = "127.0.0.1", Porta = servidor.Porta, UsarSsl = false }));
+			var enviador = new SmtpEnviador(Options.Create(new EmailOptions { Host = "localhost", Porta = servidor.Porta, Usuario = "usuario", Senha = "senha" }));
 			using var email = new MailMessage("remetente@teste.com", "ana@teste.com", "assunto", "mensagem");
 
 			await enviador.EnviarAsync(email);
 			var comandos = await servidor.Comandos.WaitAsync(TimeSpan.FromSeconds(10));
 
 			Assert.Contains(comandos, c => c.Contains("ana@teste.com", StringComparison.Ordinal));
-		}
-
-		private sealed class ServidorSmtpFalso : IDisposable
-		{
-			private readonly TcpListener _listener = new(IPAddress.Loopback, 0);
-			private readonly TaskCompletionSource<List<string>> _comandos = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-			public int Porta => ((IPEndPoint)_listener.LocalEndpoint).Port;
-			public Task<List<string>> Comandos => _comandos.Task;
-
-			public ServidorSmtpFalso()
-			{
-				_listener.Start();
-				_ = AtenderAsync();
-			}
-
-			private async Task AtenderAsync()
-			{
-				var recebidos = new List<string>();
-				try
-				{
-					using var cliente = await _listener.AcceptTcpClientAsync();
-					using var stream = cliente.GetStream();
-					using var leitor = new StreamReader(stream);
-					await using var escritor = new StreamWriter(stream) { NewLine = "\r\n", AutoFlush = true };
-
-					await escritor.WriteLineAsync("220 localhost pronto");
-					var emDados = false;
-					while (await leitor.ReadLineAsync() is { } linha)
-					{
-						if (emDados)
-						{
-							if (linha == ".")
-							{
-								emDados = false;
-								await escritor.WriteLineAsync("250 ok");
-							}
-							continue;
-						}
-
-						recebidos.Add(linha);
-						await escritor.WriteLineAsync(ResponderComando(linha, out emDados));
-						if (linha.StartsWith("QUIT", StringComparison.OrdinalIgnoreCase))
-							break;
-					}
-				}
-				catch (Exception ex) when (ex is IOException or ObjectDisposedException or SocketException)
-				{
-					// Conexão encerrada pelo cliente ou pelo teste.
-				}
-				finally
-				{
-					_comandos.TrySetResult(recebidos);
-				}
-			}
-
-			private static string ResponderComando(string linha, out bool iniciaDados)
-			{
-				iniciaDados = linha.StartsWith("DATA", StringComparison.OrdinalIgnoreCase);
-				if (iniciaDados)
-					return "354 envie";
-				if (linha.StartsWith("EHLO", StringComparison.OrdinalIgnoreCase))
-					return "250 localhost";
-				return linha.StartsWith("QUIT", StringComparison.OrdinalIgnoreCase) ? "221 tchau" : "250 ok";
-			}
-
-			public void Dispose() => _listener.Stop();
 		}
 	}
 }

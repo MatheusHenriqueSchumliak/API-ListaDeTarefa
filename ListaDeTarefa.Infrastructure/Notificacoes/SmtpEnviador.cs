@@ -17,7 +17,7 @@ namespace ListaDeTarefa.Infrastructure.Notificacoes
 		{
 			using var cliente = new SmtpClient(_options.Host, _options.Porta)
 			{
-				EnableSsl = _options.UsarSsl,
+				EnableSsl = true,
 				Credentials = new NetworkCredential(_options.Usuario, _options.Senha)
 			};
 
