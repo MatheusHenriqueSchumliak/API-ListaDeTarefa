@@ -36,8 +36,14 @@ As rotas seguem o padrão `api/[controller]/[action]`; consulte o Swagger para o
 - **GET**: Listar todas as tarefas
 - **GET** /{id}: Recuperar uma tarefa específica
 - **GET** /{descricao}: Buscar tarefa por descrição
-- **PUT** /{id}: Atualizar uma tarefa
+- **PUT** `/tarefas/{id}`: Atualizar a descrição (`{"descricao":"Nova descrição"}`), sem alterar o status. A rota anterior `/api/Tarefa/Atualizar/{id}` também está disponível.
+- **PATCH** `/tarefas/{id}/concluir`: Concluir uma tarefa.
+- **PUT** `/tarefas/{id}/pessoa/{pessoaId}`: Atribuir uma pessoa e disparar a notificação. As respostas de tarefa incluem `pessoaId` (nulo quando não atribuída).
 - **DELETE** /{id}: Deletar uma tarefa
+
+Exceções de domínio retornam `ProblemDetails`: 400 para argumentos inválidos, 404 para recursos inexistentes e 409 para conflitos, como descrição duplicada ou tarefa já concluída. O campo `status` não é aceito na atualização, inclusive na rota anterior; use a rota de conclusão.
+
+**GET** `/health`: verificar a saúde da aplicação e do banco de dados.
 
 ### Pessoa (`api/Pessoa`)
 - **POST**: Criar uma pessoa

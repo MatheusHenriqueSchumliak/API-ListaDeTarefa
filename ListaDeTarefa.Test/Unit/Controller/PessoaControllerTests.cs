@@ -72,18 +72,6 @@ namespace ListaDeTarefa.Test.Unit.Controllers
 		}
 
 		[Fact]
-		public async Task Adicionar_DeveRetornarBadRequest_QuandoServicoLancaArgumentException()
-		{
-			var create = new PessoaCreateDto();
-			_service.Setup(s => s.Adicionar(create)).ThrowsAsync(new ArgumentException("inválido"));
-
-			var resultado = await _controller.Adicionar(create);
-
-			var bad = Assert.IsType<BadRequestObjectResult>(resultado.Result);
-			Assert.Equal("inválido", bad.Value);
-		}
-
-		[Fact]
 		public async Task BuscarTodos_DeveRetornarOk_ComLista()
 		{
 			var lista = new List<PessoaDto> { new() { Id = Guid.NewGuid(), Nome = "Ana" } };
@@ -101,31 +89,6 @@ namespace ListaDeTarefa.Test.Unit.Controllers
 			var resultado = await _controller.Atualizar(Guid.Empty, new PessoaUpdateDto());
 
 			Assert.IsType<BadRequestObjectResult>(resultado);
-		}
-
-		[Fact]
-		public async Task Atualizar_DeveRetornarNotFound_QuandoNaoExiste()
-		{
-			var id = Guid.NewGuid();
-			var dto = new PessoaUpdateDto();
-			_service.Setup(s => s.Atualizar(id, dto)).ThrowsAsync(new KeyNotFoundException());
-
-			var resultado = await _controller.Atualizar(id, dto);
-
-			Assert.IsType<NotFoundResult>(resultado);
-		}
-
-		[Fact]
-		public async Task Atualizar_DeveRetornarBadRequest_QuandoServicoLancaArgumentException()
-		{
-			var id = Guid.NewGuid();
-			var dto = new PessoaUpdateDto();
-			_service.Setup(s => s.Atualizar(id, dto)).ThrowsAsync(new ArgumentException("inválido"));
-
-			var resultado = await _controller.Atualizar(id, dto);
-
-			var bad = Assert.IsType<BadRequestObjectResult>(resultado);
-			Assert.Equal("inválido", bad.Value);
 		}
 
 		[Fact]
@@ -155,17 +118,6 @@ namespace ListaDeTarefa.Test.Unit.Controllers
 			var resultado = await _controller.Remover(Guid.Empty);
 
 			Assert.IsType<BadRequestObjectResult>(resultado);
-		}
-
-		[Fact]
-		public async Task Remover_DeveRetornarNotFound_QuandoNaoExiste()
-		{
-			var id = Guid.NewGuid();
-			_service.Setup(s => s.Remover(id)).ThrowsAsync(new KeyNotFoundException());
-
-			var resultado = await _controller.Remover(id);
-
-			Assert.IsType<NotFoundResult>(resultado);
 		}
 
 		[Fact]

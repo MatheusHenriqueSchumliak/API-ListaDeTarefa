@@ -3,7 +3,6 @@ using ListaDeTarefa.Application.Factories;
 using ListaDeTarefa.Application.Interfaces.IRepository;
 using ListaDeTarefa.Application.Interfaces.IService;
 using ListaDeTarefa.Application.Interfaces;
-using ListaDeTarefa.Domain.Enumerables;
 
 namespace ListaDeTarefa.Application.Services
 {
@@ -54,12 +53,18 @@ namespace ListaDeTarefa.Application.Services
 			if (existente != null && existente.Id != id)
 				throw new InvalidOperationException("Já existe uma tarefa com essa descrição.");
 
-			if (updateDto.Status != (char)StatusTarefa.Concluido)
-				throw new InvalidOperationException("O status só pode ser alterado para 'C' (Concluído).");
-
 			TarefaFactory.UpdateDtoParaEntidade(tarefa, updateDto);
 			await _tarefaRepository.Atualizar(tarefa);
+		}
 
+		public async Task Concluir(Guid id)
+		{
+			var tarefa = await _tarefaRepository.BuscarPorId(id);
+			if (tarefa is null)
+				throw new KeyNotFoundException("Tarefa não encontrada.");
+
+			tarefa.Concluir();
+			await _tarefaRepository.Atualizar(tarefa);
 			var eventos = tarefa.Eventos.ToList();
 			tarefa.LimparEventos();
 			await _despachanteEventos.DespacharAsync(eventos);

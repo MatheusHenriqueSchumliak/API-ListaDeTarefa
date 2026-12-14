@@ -104,7 +104,7 @@ namespace ListaDeTarefa.Test.Integration.Services
 			mockRepo.Setup(r => r.BuscarPorId(It.IsAny<Guid>())).ReturnsAsync((Tarefa?)null);
 			var service = new TarefaService(mockRepo.Object, new Mock<IPessoaRepository>().Object, new Mock<IDespachanteEventos>().Object);
 
-			var dto = new TarefaUpdateDto { Descricao = "Atualizada", Status = (char)StatusTarefa.Concluido };
+			var dto = new TarefaUpdateDto { Descricao = "Atualizada" };
 
 			// Act & Assert
 			await Assert.ThrowsAsync<KeyNotFoundException>(() => service.Atualizar(Guid.NewGuid(), dto));
@@ -120,26 +120,26 @@ namespace ListaDeTarefa.Test.Integration.Services
 			mockRepo.Setup(r => r.BuscarPorDescricao("Duplicada")).ReturnsAsync(new Tarefa { Id = Guid.NewGuid() });
 			var service = new TarefaService(mockRepo.Object, new Mock<IPessoaRepository>().Object, new Mock<IDespachanteEventos>().Object);
 
-			var dto = new TarefaUpdateDto { Descricao = "Duplicada", Status = (char)StatusTarefa.Concluido };
+			var dto = new TarefaUpdateDto { Descricao = "Duplicada" };
 
 			// Act & Assert
 			await Assert.ThrowsAsync<InvalidOperationException>(() => service.Atualizar(Guid.NewGuid(), dto));
 		}
 
 		[Fact]
-		public async Task Atualizar_DeveLancarExcecao_QuandoStatusNaoConcluido()
+		public async Task Atualizar_DeveAlterarDescricaoSemConcluir()
 		{
-			// Arrange
 			var tarefa = Tarefa.Criar("Original");
 			var mockRepo = new Mock<ITarefaRepository>();
-			mockRepo.Setup(r => r.BuscarPorId(It.IsAny<Guid>())).ReturnsAsync(tarefa);
-			mockRepo.Setup(r => r.BuscarPorDescricao("Original")).ReturnsAsync(tarefa);
+			mockRepo.Setup(r => r.BuscarPorId(tarefa.Id)).ReturnsAsync(tarefa);
 			var service = new TarefaService(mockRepo.Object, new Mock<IPessoaRepository>().Object, new Mock<IDespachanteEventos>().Object);
 
-			var dto = new TarefaUpdateDto { Descricao = "Original", Status = (char)StatusTarefa.Pendente };
+			await service.Atualizar(tarefa.Id, new TarefaUpdateDto { Descricao = "Nova" });
 
-			// Act & Assert
-			await Assert.ThrowsAsync<InvalidOperationException>(() => service.Atualizar(Guid.NewGuid(), dto));
+			Assert.Equal("Nova", tarefa.Descricao);
+			Assert.Equal(StatusTarefa.Pendente, tarefa.Status);
+			Assert.Null(tarefa.DataConclusao);
+			mockRepo.Verify(r => r.Atualizar(tarefa), Times.Once);
 		}
 
 		[Fact]

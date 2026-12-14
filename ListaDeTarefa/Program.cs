@@ -1,6 +1,7 @@
 using ListaDeTarefa.Infrastructure.DependencyInjection;
 using ListaDeTarefa.Application.DependencyInjection;
 using ListaDeTarefa.DependencyInjection;
+using ListaDeTarefa.Exceptions;
 using System.Text.Json.Serialization;
 
 namespace ListaDeTarefa
@@ -10,6 +11,8 @@ namespace ListaDeTarefa
 		public static void Main(string[] args)
 		{
 			var builder = WebApplication.CreateBuilder(args);
+			builder.Services.AddProblemDetails();
+			builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 
 			// Add services to the container.
 
@@ -33,6 +36,7 @@ namespace ListaDeTarefa
 			builder.Services.AddSwaggerDocumentation();
 
 			var app = builder.Build();
+			app.UseExceptionHandler();
 
 			// Swagger habilitado também em produção
 			app.UseSwaggerDocumentation();
@@ -48,6 +52,7 @@ namespace ListaDeTarefa
 			app.UseAuthorization();
 
 			app.MapControllers();
+			app.MapHealthChecks("/health");
 
 			// Rota inicial
 			app.MapGet("/", () => Results.Ok("API Lista de Tarefa está funcionando!"));

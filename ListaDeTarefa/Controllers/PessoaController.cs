@@ -37,15 +37,8 @@ namespace ListaDeTarefa.Controllers
             if (dto == null)
                 return BadRequest("Dados obrigatórios não informados.");
 
-            try
-            {
-                var pessoa = await _pessoaService.Adicionar(dto);
-                return CreatedAtAction(nameof(BuscarPorId), new { id = pessoa.Id }, pessoa);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            var pessoa = await _pessoaService.Adicionar(dto);
+            return CreatedAtAction(nameof(BuscarPorId), new { id = pessoa.Id }, pessoa);
         }
 
         [HttpPut("{id:guid}")]
@@ -57,19 +50,8 @@ namespace ListaDeTarefa.Controllers
             if (dto == null)
                 return BadRequest("Dados obrigatórios não informados.");
 
-            try
-            {
-                await _pessoaService.Atualizar(id, dto);
-                return NoContent();
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            await _pessoaService.Atualizar(id, dto);
+            return NoContent();
         }
 
         [HttpDelete("{id:guid}")]
@@ -78,15 +60,8 @@ namespace ListaDeTarefa.Controllers
             if (id == Guid.Empty)
                 return BadRequest("Id inválido.");
 
-            try
-            {
-                await _pessoaService.Remover(id);
-                return NoContent();
-            }
-            catch (KeyNotFoundException)
-            {
-                return NotFound();
-            }
+            await _pessoaService.Remover(id);
+            return NoContent();
         }
     }
 }

@@ -35,23 +35,10 @@ namespace ListaDeTarefa.Test.Integration.Factories
 		}
 
 		[Fact]
-		public void UpdateDtoParaEntidade_DeveAtualizarDescricaoEConcluir()
+		public void UpdateDtoParaEntidade_DeveAtualizarApenasDescricao()
 		{
 			var tarefa = Tarefa.Criar("Antiga");
-			var dto = new TarefaUpdateDto { Descricao = "Nova", Status = (char)StatusTarefa.Concluido };
-
-			TarefaFactory.UpdateDtoParaEntidade(tarefa, dto);
-
-			Assert.Equal("Nova", tarefa.Descricao);
-			Assert.Equal(StatusTarefa.Concluido, tarefa.Status);
-			Assert.NotNull(tarefa.DataConclusao);
-		}
-
-		[Fact]
-		public void UpdateDtoParaEntidade_DeveAtualizarApenasDescricao_SeStatusNaoConcluido()
-		{
-			var tarefa = Tarefa.Criar("Antiga");
-			var dto = new TarefaUpdateDto { Descricao = "Nova", Status = (char)StatusTarefa.Pendente };
+			var dto = new TarefaUpdateDto { Descricao = "Nova" };
 
 			TarefaFactory.UpdateDtoParaEntidade(tarefa, dto);
 
@@ -71,7 +58,7 @@ namespace ListaDeTarefa.Test.Integration.Factories
 		public void UpdateDtoParaEntidade_DeveLancarExcecao_DescricaoVazia()
 		{
 			var tarefa = Tarefa.Criar("Antiga");
-			var dto = new TarefaUpdateDto { Descricao = "", Status = (char)StatusTarefa.Pendente };
+			var dto = new TarefaUpdateDto { Descricao = "" };
 			Assert.Throws<ArgumentException>(() => TarefaFactory.UpdateDtoParaEntidade(tarefa, dto));
 		}
 
