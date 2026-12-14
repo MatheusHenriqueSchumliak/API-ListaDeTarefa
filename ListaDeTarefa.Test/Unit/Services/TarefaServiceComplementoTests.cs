@@ -1,4 +1,3 @@
-using ListaDeTarefa.Application.DTOs.Tarefa;
 using ListaDeTarefa.Application.Interfaces;
 using ListaDeTarefa.Application.Interfaces.IRepository;
 using ListaDeTarefa.Application.Services;
@@ -43,19 +42,27 @@ namespace ListaDeTarefa.Test.Unit.Services
 		}
 
 		[Fact]
-		public async Task Atualizar_DeveConcluirTarefaEDespacharEventos()
+		public async Task Concluir_DeveConcluirTarefaEDespacharEventos()
 		{
 			var tarefa = Tarefa.Criar("Original");
 			_repository.Setup(r => r.BuscarPorId(tarefa.Id)).ReturnsAsync(tarefa);
-			_repository.Setup(r => r.BuscarPorDescricao("Original")).ReturnsAsync(tarefa);
-			var dto = new TarefaUpdateDto { Descricao = "Original", Status = (char)StatusTarefa.Concluido };
-
-			await _service.Atualizar(tarefa.Id, dto);
+			await _service.Concluir(tarefa.Id);
 
 			Assert.Equal(StatusTarefa.Concluido, tarefa.Status);
 			Assert.Empty(tarefa.Eventos);
 			_repository.Verify(r => r.Atualizar(tarefa), Times.Once);
 			_despachante.Verify(d => d.DespacharAsync(It.Is<IEnumerable<ListaDeTarefa.Domain.Events.IEventoDominio>>(e => e.Count() == 1), It.IsAny<CancellationToken>()), Times.Once);
+		}
+
+		[Fact]
+		public async Task Concluir_NaoDeveDespacharQuandoPersistenciaFalha()
+		{
+			var tarefa = Tarefa.Criar("Original");
+			_repository.Setup(r => r.BuscarPorId(tarefa.Id)).ReturnsAsync(tarefa);
+			_repository.Setup(r => r.Atualizar(tarefa)).ThrowsAsync(new Exception("Falha ao persistir"));
+
+			await Assert.ThrowsAsync<Exception>(() => _service.Concluir(tarefa.Id));
+			_despachante.Verify(d => d.DespacharAsync(It.IsAny<IEnumerable<ListaDeTarefa.Domain.Events.IEventoDominio>>(), It.IsAny<CancellationToken>()), Times.Never);
 		}
 	}
 }

@@ -60,6 +60,7 @@ namespace ListaDeTarefa.Controllers
 		}
 
 		[HttpPut("{id:guid}")]
+		[HttpPut("/tarefas/{id:guid}")]
 		public async Task<IActionResult> Atualizar(Guid id, [FromBody] TarefaUpdateDto dto)
 		{
 			if (id == Guid.Empty)
@@ -73,6 +74,26 @@ namespace ListaDeTarefa.Controllers
 
 			await _tarefaService.Atualizar(id, dto);
 
+			return NoContent();
+		}
+
+		[HttpPatch("/tarefas/{id:guid}/concluir")]
+		public async Task<IActionResult> Concluir(Guid id)
+		{
+			if (id == Guid.Empty)
+				return BadRequest("Id inválido.");
+
+			await _tarefaService.Concluir(id);
+			return NoContent();
+		}
+
+		[HttpPut("/tarefas/{id:guid}/pessoa/{pessoaId:guid}")]
+		public async Task<IActionResult> AtribuirPessoa(Guid id, Guid pessoaId)
+		{
+			if (id == Guid.Empty || pessoaId == Guid.Empty)
+				return BadRequest("Id inválido.");
+
+			await _tarefaService.AtribuirPessoa(id, pessoaId);
 			return NoContent();
 		}
 

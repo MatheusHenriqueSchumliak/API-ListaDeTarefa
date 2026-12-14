@@ -1,5 +1,4 @@
 ﻿using ListaDeTarefa.Application.DTOs.Tarefa;
-using ListaDeTarefa.Domain.Enumerables;
 using ListaDeTarefa.Domain.Entities;
 
 namespace ListaDeTarefa.Application.Factories
@@ -11,6 +10,7 @@ namespace ListaDeTarefa.Application.Factories
 			Id = tarefa.Id,
 			Descricao = tarefa.Descricao,
 			Status = (char)tarefa.Status,
+			PessoaId = tarefa.PessoaId,
 			DataCriacao = tarefa.DataCriacao,
 			DataAtualizacao = tarefa.DataAtualizacao,
 			DataConclusao = tarefa.DataConclusao
@@ -24,8 +24,6 @@ namespace ListaDeTarefa.Application.Factories
 		public static void UpdateDtoParaEntidade(Tarefa tarefa, TarefaUpdateDto dto)
 		{
 			tarefa.AlterarDescricao(dto.Descricao);
-			if (dto.Status == (char)StatusTarefa.Concluido && tarefa.Status != StatusTarefa.Concluido)
-				tarefa.Concluir();
 		}
 	}
 }
